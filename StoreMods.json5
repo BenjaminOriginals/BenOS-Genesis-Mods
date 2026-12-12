@@ -20,30 +20,30 @@
    price       'Free' or a label like '$1.99'
    version     e.g. '1.0'
    github      where the mod's .css file lives: {repo, path, branch}
-   A mod is a small CSS file (name it Something.mod.css) that restyles BenOS. It is
+   A mod is a CSS file (name it Something.mod.css) that re-themes BenOS. It is
    stored in the signed-in account and can be switched on/off or removed.
    Bump `version` when you push a new build: installed copies show UPDATE.
    ========================================================================== */
 [
   {
-    id:'com.benjaminoriginals.soft-windows', name:'Soft Windows', developer:'Benjamin Originals', verified:true,
-    tagline:'Rounder windows, softer shadows.',
-    description:'Soft Windows gives BenOS a gentler look: much rounder window corners, a rounder Dock and softer, deeper shadows under every window. It only changes how things look — nothing else about BenOS changes.',
-    icon:null, color:'#7c5cff', price:'Free', version:'1.0',
-    github:{repo:'BenjaminOriginals/BenOS-Genesis-Mods', path:'SoftWindows.mod.css', branch:'main'}
+    id:'com.benjaminoriginals.midnight-neon', name:'Midnight Neon', developer:'Benjamin Originals', verified:true,
+    tagline:'Cyberpunk neon for the whole OS.',
+    description:'Midnight Neon restyles all of BenOS in glowing magenta and cyan: neon-outlined windows, a glowing Dock, monospace titles, sharp corners and a purple-black palette in Dark mode (and a bright neon-lilac one in Light mode). Every app, menu, dialog and notification follows it.',
+    icon:null, color:'#ff2bd6', price:'Free', version:'1.0',
+    github:{repo:'BenjaminOriginals/BenOS-Genesis-Mods', path:'MidnightNeon.mod.css', branch:'main'}
   },
   {
-    id:'com.benjaminoriginals.sunset-accent', name:'Sunset Accent', developer:'Benjamin Originals', verified:true,
-    tagline:'Trade the blue accent for warm sunset orange.',
-    description:'Sunset Accent replaces BenOS\'s blue accent colour with a warm sunset orange across buttons, highlights and selections. Turn it off any time to go back to blue.',
-    icon:null, color:'#ff6a3d', price:'Free', version:'1.0',
-    github:{repo:'BenjaminOriginals/BenOS-Genesis-Mods', path:'SunsetAccent.mod.css', branch:'main'}
+    id:'com.benjaminoriginals.paper-and-ink', name:'Paper & Ink', developer:'Benjamin Originals', verified:true,
+    tagline:'A warm, printed-page BenOS with serif titles.',
+    description:'Paper & Ink turns BenOS into a printed page: warm cream surfaces (or sepia-night in Dark mode), terracotta accents, ink-black outlines with offset shadows, serif italic titles, flat surfaces with no blur, and warmly tinted icons. Every app, menu, dialog and notification follows it.',
+    icon:null, color:'#b8471f', price:'Free', version:'1.0',
+    github:{repo:'BenjaminOriginals/BenOS-Genesis-Mods', path:'PaperAndInk.mod.css', branch:'main'}
   },
   {
-    id:'com.benjaminoriginals.terminal-titles', name:'Terminal Titles', developer:'Benjamin Originals', verified:true,
-    tagline:'Window titles in a monospaced terminal style.',
-    description:'Terminal Titles switches window and dialog titles to a monospaced, terminal-style font with tighter spacing, for a hacker-friendly desktop.',
-    icon:null, color:'#2b2b2e', price:'Free', version:'1.0',
-    github:{repo:'BenjaminOriginals/BenOS-Genesis-Mods', path:'TerminalTitles.mod.css', branch:'main'}
+    id:'com.benjaminoriginals.ocean-glass', name:'Ocean Glass', developer:'Benjamin Originals', verified:true,
+    tagline:'Deep teal frosted glass with big rounded corners.',
+    description:'Ocean Glass gives all of BenOS a frosted-glass look in teal and aqua: translucent, heavily blurred windows, very round corners, a floating pill Dock and glowing aqua icons — deep ocean in Dark mode, bright sea-glass in Light mode. Every app, menu, dialog and notification follows it.',
+    icon:null, color:'#19d3c5', price:'Free', version:'1.0',
+    github:{repo:'BenjaminOriginals/BenOS-Genesis-Mods', path:'OceanGlass.mod.css', branch:'main'}
   },
 ]

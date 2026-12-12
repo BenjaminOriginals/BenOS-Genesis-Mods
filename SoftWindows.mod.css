@@ -1,5 +1,0 @@
-/* Soft Windows — Benjamin Originals
-   Rounder windows, a rounder Dock and softer, deeper shadows. */
-:root{ --win-radius:20px !important; }
-.window{ box-shadow:0 34px 90px rgba(0,0,0,.30),0 0 0 .5px rgba(0,0,0,.10) !important; }
-#dock{ border-radius:28px !important; }

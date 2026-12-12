@@ -2,7 +2,7 @@
    BenOS Genesis — Mod Store listings
    --------------------------------------------------------------------------
    The Mod Store (opened from the "Mod Store" button in the App Store) reads
-   this file from GitHub (BenOS-Genesis-Apps → StoreMods.json5) every time it
+   this file from GitHub (BenOS-Genesis-Mods → StoreMods.json5) every time it
    opens, so editing it here changes the Mod Store for everyone — no BenOS
    update needed.
 
@@ -30,20 +30,20 @@
     tagline:'Rounder windows, softer shadows.',
     description:'Soft Windows gives BenOS a gentler look: much rounder window corners, a rounder Dock and softer, deeper shadows under every window. It only changes how things look — nothing else about BenOS changes.',
     icon:null, color:'#7c5cff', price:'Free', version:'1.0',
-    github:{repo:'BenjaminOriginals/BenOS-Genesis-Apps', path:'SoftWindows.mod.css', branch:'main'}
+    github:{repo:'BenjaminOriginals/BenOS-Genesis-Mods', path:'SoftWindows.mod.css', branch:'main'}
   },
   {
     id:'com.benjaminoriginals.sunset-accent', name:'Sunset Accent', developer:'Benjamin Originals', verified:true,
     tagline:'Trade the blue accent for warm sunset orange.',
     description:'Sunset Accent replaces BenOS\'s blue accent colour with a warm sunset orange across buttons, highlights and selections. Turn it off any time to go back to blue.',
     icon:null, color:'#ff6a3d', price:'Free', version:'1.0',
-    github:{repo:'BenjaminOriginals/BenOS-Genesis-Apps', path:'SunsetAccent.mod.css', branch:'main'}
+    github:{repo:'BenjaminOriginals/BenOS-Genesis-Mods', path:'SunsetAccent.mod.css', branch:'main'}
   },
   {
     id:'com.benjaminoriginals.terminal-titles', name:'Terminal Titles', developer:'Benjamin Originals', verified:true,
     tagline:'Window titles in a monospaced terminal style.',
     description:'Terminal Titles switches window and dialog titles to a monospaced, terminal-style font with tighter spacing, for a hacker-friendly desktop.',
     icon:null, color:'#2b2b2e', price:'Free', version:'1.0',
-    github:{repo:'BenjaminOriginals/BenOS-Genesis-Apps', path:'TerminalTitles.mod.css', branch:'main'}
+    github:{repo:'BenjaminOriginals/BenOS-Genesis-Mods', path:'TerminalTitles.mod.css', branch:'main'}
   },
 ]

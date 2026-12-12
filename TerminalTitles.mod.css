@@ -1,4 +1,0 @@
-/* Terminal Titles — Benjamin Originals
-   Window and dialog titles switch to a monospaced, terminal-style font. */
-:root{ --font-title:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace !important; }
-.titlebar .title,.dialog h3{ letter-spacing:.08em !important; }

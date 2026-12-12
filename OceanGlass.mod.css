@@ -7,7 +7,7 @@ body.dark-mode{--calc-bg:radial-gradient(circle at top left,#0c4a52 0%,#07262d 5
 body.dark-mode{color-scheme:dark !important;accent-color:#19d3c5 !important;background:#031418 !important;color:#e6fbfa !important;}
 body.dark-mode #desktop::before{content:'';position:absolute;inset:0;background:linear-gradient(170deg,rgba(0,110,120,.30),rgba(0,40,90,.38)) !important;pointer-events:none;}
 body.dark-mode #menubar{background:rgba(8,36,44,0.65) !important;color:#e6fbfa !important;border-bottom:1px solid rgba(150,255,245,.2) !important;}
-body.dark-mode #menubar *{color:inherit;}
+body.dark-mode #menubar *:not(#mb-batt):not(#mb-batt *){color:inherit;}
 body.dark-mode .window{background:rgba(7,26,32,.72) !important;box-shadow:0 0 0 1px rgba(150,255,245,.22),0 30px 90px rgba(0,30,40,.6),inset 0 1px 0 rgba(255,255,255,.14) !important;}
 body.dark-mode .titlebar{background:rgba(14,52,62,0.71) !important;border-bottom:1px solid rgba(150,255,245,.14) !important;box-shadow:none !important;}
 body.dark-mode .titlebar .title{color:#e6fbfa !important;font-family:"Outfit",system-ui,sans-serif !important;letter-spacing:.10em;}
@@ -43,7 +43,7 @@ body:not(.dark-mode){--calc-bg:linear-gradient(160deg,#e6faf8,#cdeeed) !importan
 body:not(.dark-mode){color-scheme:light !important;accent-color:#0a9d96 !important;background:#d3f0ee !important;color:#0b2f33 !important;}
 body:not(.dark-mode) #desktop::before{content:'';position:absolute;inset:0;background:linear-gradient(170deg,rgba(120,240,230,.22),rgba(120,200,255,.25)) !important;pointer-events:none;}
 body:not(.dark-mode) #menubar{background:rgba(240,253,252,0.58) !important;color:#0b2f33 !important;border-bottom:1px solid rgba(10,120,115,.18) !important;}
-body:not(.dark-mode) #menubar *{color:inherit;}
+body:not(.dark-mode) #menubar *:not(#mb-batt):not(#mb-batt *){color:inherit;}
 body:not(.dark-mode) .window{background:rgba(236,251,250,.78) !important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 80px rgba(0,90,100,.25),inset 0 1px 0 rgba(255,255,255,.9) !important;}
 body:not(.dark-mode) .titlebar{background:rgba(255,255,255,0.59) !important;border-bottom:1px solid rgba(10,120,115,.12) !important;box-shadow:none !important;}
 body:not(.dark-mode) .titlebar .title{color:#0b2f33 !important;font-family:"Outfit",system-ui,sans-serif !important;letter-spacing:.10em;}
@@ -76,16 +76,20 @@ body:not(.dark-mode) .ico{filter:saturate(1.1) brightness(1.06) hue-rotate(-8deg
 /* ---- Both ---- */
 :root{--accent:#19d3c5 !important;--font-title:"Outfit",system-ui,sans-serif !important;--font-subtitle:"Outfit",system-ui,sans-serif !important;}
 
-/* ---- Liquid glass: the rim bends what is behind it (Chromium); other browsers keep the blur ---- */
+/* ---- Liquid glass: the rim bends and colour-fringes what is behind it (Chromium); other browsers keep the blur ---- */
 @supports (container-type: scroll-state){
-body.dark-mode #dock,body.dark-mode #menubar,body.dark-mode .dialog,body.dark-mode .ctx-menu,body.dark-mode .toast,body.dark-mode #spot-box,body.dark-mode #spot-apps{backdrop-filter:url(#benos-lg-s) blur(10px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-s) blur(10px) saturate(170%) !important;}
-body.dark-mode .window{backdrop-filter:url(#benos-lg-b) blur(10px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-b) blur(10px) saturate(170%) !important;}
+body.dark-mode.benos-lg #dock,body.dark-mode.benos-lg #menubar,body.dark-mode.benos-lg .dialog,body.dark-mode.benos-lg .ctx-menu,body.dark-mode.benos-lg .toast,body.dark-mode.benos-lg #spot-box,body.dark-mode.benos-lg #spot-apps{backdrop-filter:url(#benos-lg-s) blur(8px) saturate(180%) !important;-webkit-backdrop-filter:url(#benos-lg-s) blur(8px) saturate(180%) !important;}
+body.dark-mode.benos-lg .window{backdrop-filter:url(#benos-lg-b) blur(8px) saturate(180%) !important;-webkit-backdrop-filter:url(#benos-lg-b) blur(8px) saturate(180%) !important;}
 }
-body.dark-mode #dock,body.dark-mode .dialog,body.dark-mode .ctx-menu,body.dark-mode .toast,body.dark-mode #spot-box{border:1px solid rgba(255,255,255,.22) !important;}
+body.dark-mode.benos-lg .window{box-shadow:0 0 0 1px rgba(150,255,245,.22),0 30px 90px rgba(0,30,40,.6),inset 0 1px 0 rgba(255,255,255,.14),inset 0 1.5px 0 rgba(255,255,255,0.35),inset 0 0 0 1px rgba(255,255,255,0.125),inset 0 -12px 26px -14px rgba(255,255,255,0.14) !important;}
+body.dark-mode.benos-lg #dock{box-shadow:0 14px 44px rgba(0,40,50,.55),inset 0 0 0 1px rgba(150,255,245,.28),inset 0 1.5px 0 rgba(255,255,255,0.35),inset 0 0 0 1px rgba(255,255,255,0.125),inset 0 -12px 26px -14px rgba(255,255,255,0.14) !important;}
+body.dark-mode.benos-lg .dialog,body.dark-mode.benos-lg .ctx-menu,body.dark-mode.benos-lg .toast,body.dark-mode.benos-lg #spot-box{box-shadow:0 24px 70px rgba(0,30,40,.6),0 0 0 1px rgba(150,255,245,.22),inset 0 1.5px 0 rgba(255,255,255,0.35),inset 0 0 0 1px rgba(255,255,255,0.125),inset 0 -12px 26px -14px rgba(255,255,255,0.14) !important;}
 
-/* ---- Liquid glass: the rim bends what is behind it (Chromium); other browsers keep the blur ---- */
+/* ---- Liquid glass: the rim bends and colour-fringes what is behind it (Chromium); other browsers keep the blur ---- */
 @supports (container-type: scroll-state){
-body:not(.dark-mode) #dock,body:not(.dark-mode) #menubar,body:not(.dark-mode) .dialog,body:not(.dark-mode) .ctx-menu,body:not(.dark-mode) .toast,body:not(.dark-mode) #spot-box,body:not(.dark-mode) #spot-apps{backdrop-filter:url(#benos-lg-s) blur(10px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-s) blur(10px) saturate(170%) !important;}
-body:not(.dark-mode) .window{backdrop-filter:url(#benos-lg-b) blur(10px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-b) blur(10px) saturate(170%) !important;}
+body:not(.dark-mode).benos-lg #dock,body:not(.dark-mode).benos-lg #menubar,body:not(.dark-mode).benos-lg .dialog,body:not(.dark-mode).benos-lg .ctx-menu,body:not(.dark-mode).benos-lg .toast,body:not(.dark-mode).benos-lg #spot-box,body:not(.dark-mode).benos-lg #spot-apps{backdrop-filter:url(#benos-lg-s) blur(8px) saturate(180%) !important;-webkit-backdrop-filter:url(#benos-lg-s) blur(8px) saturate(180%) !important;}
+body:not(.dark-mode).benos-lg .window{backdrop-filter:url(#benos-lg-b) blur(8px) saturate(180%) !important;-webkit-backdrop-filter:url(#benos-lg-b) blur(8px) saturate(180%) !important;}
 }
-body:not(.dark-mode) #dock,body:not(.dark-mode) .dialog,body:not(.dark-mode) .ctx-menu,body:not(.dark-mode) .toast,body:not(.dark-mode) #spot-box{border:1px solid rgba(255,255,255,.85) !important;}
+body:not(.dark-mode).benos-lg .window{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 80px rgba(0,90,100,.25),inset 0 1px 0 rgba(255,255,255,.9),inset 0 1.5px 0 rgba(255,255,255,0.6649999999999999),inset 0 0 0 1px rgba(255,255,255,0.2375),inset 0 -12px 26px -14px rgba(255,255,255,0.266) !important;}
+body:not(.dark-mode).benos-lg #dock{box-shadow:0 14px 40px rgba(0,90,100,.25),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 0 rgba(255,255,255,0.6649999999999999),inset 0 0 0 1px rgba(255,255,255,0.2375),inset 0 -12px 26px -14px rgba(255,255,255,0.266) !important;}
+body:not(.dark-mode).benos-lg .dialog,body:not(.dark-mode).benos-lg .ctx-menu,body:not(.dark-mode).benos-lg .toast,body:not(.dark-mode).benos-lg #spot-box{box-shadow:0 24px 60px rgba(0,90,100,.28),0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 0 rgba(255,255,255,0.6649999999999999),inset 0 0 0 1px rgba(255,255,255,0.2375),inset 0 -12px 26px -14px rgba(255,255,255,0.266) !important;}

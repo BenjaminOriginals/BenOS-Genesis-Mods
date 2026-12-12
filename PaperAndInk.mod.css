@@ -7,7 +7,7 @@ body.dark-mode{--calc-bg:linear-gradient(160deg,#2a241c,#1c1813) !important;--ca
 body.dark-mode{color-scheme:dark !important;accent-color:#e8845a !important;background:#120f0b !important;color:#f1e6d2 !important;}
 body.dark-mode #desktop::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(60,35,10,.35),rgba(40,20,5,.35)) !important;pointer-events:none;}
 body.dark-mode #menubar{background:rgba(30,26,20,.95) !important;color:#f1e6d2 !important;border-bottom:1px solid rgba(240,220,180,.4) !important;}
-body.dark-mode #menubar *{color:inherit;}
+body.dark-mode #menubar *:not(#mb-batt):not(#mb-batt *){color:inherit;}
 body.dark-mode .window{background:#1c1813 !important;box-shadow:0 0 0 1.5px #f1e6d2,5px 6px 0 rgba(0,0,0,.6) !important;}
 body.dark-mode .titlebar{background:#2a241c !important;border-bottom:1.5px solid #f1e6d2 !important;box-shadow:none !important;}
 body.dark-mode .titlebar .title{color:#f1e6d2 !important;font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif !important;letter-spacing:.05em;font-style:italic;text-transform:none;font-weight:700;}
@@ -45,7 +45,7 @@ body:not(.dark-mode){--calc-bg:linear-gradient(160deg,#f4ead4,#e9dcc0) !importan
 body:not(.dark-mode){color-scheme:light !important;accent-color:#b8471f !important;background:#e9dfc8 !important;color:#2a2018 !important;}
 body:not(.dark-mode) #desktop::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,238,205,.30),rgba(255,226,180,.22)) !important;pointer-events:none;}
 body:not(.dark-mode) #menubar{background:rgba(247,240,224,.94) !important;color:#2a2018 !important;border-bottom:1px solid rgba(70,50,25,.45) !important;}
-body:not(.dark-mode) #menubar *{color:inherit;}
+body:not(.dark-mode) #menubar *:not(#mb-batt):not(#mb-batt *){color:inherit;}
 body:not(.dark-mode) .window{background:#fbf6ea !important;box-shadow:0 0 0 1.5px #2a2018,5px 6px 0 rgba(42,32,24,.85) !important;}
 body:not(.dark-mode) .titlebar{background:#efe5cf !important;border-bottom:1.5px solid #2a2018 !important;box-shadow:none !important;}
 body:not(.dark-mode) .titlebar .title{color:#2a2018 !important;font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif !important;letter-spacing:.05em;font-style:italic;text-transform:none;font-weight:700;}

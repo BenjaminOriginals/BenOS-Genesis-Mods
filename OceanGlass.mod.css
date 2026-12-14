@@ -97,3 +97,99 @@ body:not(.dark-mode).benos-lg{--dock-bg:rgba(235,252,251,.07) !important;}
 body:not(.dark-mode).benos-lg .window{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 80px rgba(0,90,100,.25),inset 0 1px 0 rgba(255,255,255,.9),inset 0 1.5px 0 rgba(255,255,255,0.6649999999999999),inset 0 0 0 1px rgba(255,255,255,0.2375),inset 0 -12px 26px -14px rgba(255,255,255,0.266) !important;}
 body:not(.dark-mode).benos-lg #dock{box-shadow:0 14px 40px rgba(0,90,100,.25),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 0 rgba(255,255,255,0.6649999999999999),inset 0 0 0 1px rgba(255,255,255,0.2375),inset 0 -12px 26px -14px rgba(255,255,255,0.266) !important;}
 body:not(.dark-mode).benos-lg .dialog,body:not(.dark-mode).benos-lg .ctx-menu,body:not(.dark-mode).benos-lg .toast,body:not(.dark-mode).benos-lg #spot-box{box-shadow:0 24px 60px rgba(0,90,100,.28),0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 0 rgba(255,255,255,0.6649999999999999),inset 0 0 0 1px rgba(255,255,255,0.2375),inset 0 -12px 26px -14px rgba(255,255,255,0.266) !important;}
+
+/* ---- Fast glass surfaces ----
+   Keep backdrop work on compact overlays. The old SVG filter references had
+   no matching filter definitions and were being applied to full-size windows. */
+body.dark-mode.benos-lg #menubar,
+body.dark-mode.benos-lg #dock,
+body.dark-mode.benos-lg .dialog,
+body.dark-mode.benos-lg .ctx-menu,
+body.dark-mode.benos-lg .toast,
+body.dark-mode.benos-lg #notif-center,
+body.dark-mode.benos-lg #spot-box,
+body.dark-mode.benos-lg #spot-apps,
+body:not(.dark-mode).benos-lg #menubar,
+body:not(.dark-mode).benos-lg #dock,
+body:not(.dark-mode).benos-lg .dialog,
+body:not(.dark-mode).benos-lg .ctx-menu,
+body:not(.dark-mode).benos-lg .toast,
+body:not(.dark-mode).benos-lg #notif-center,
+body:not(.dark-mode).benos-lg #spot-box,
+body:not(.dark-mode).benos-lg #spot-apps {
+  -webkit-backdrop-filter: blur(12px) saturate(145%) contrast(1.04) !important;
+  backdrop-filter: blur(12px) saturate(145%) contrast(1.04) !important;
+}
+
+/* Large moving windows are the main source of needless GPU work. */
+body.benos-lg .window {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Notification center: translucent depth, a bright curved rim and subtle
+   spectral color at the edge create a refraction-like glass read. */
+body.dark-mode #notif-center,
+body.dark-mode.benos-lg #notif-center {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(145deg, rgba(20, 72, 82, .76), rgba(5, 27, 34, .82)) !important;
+  border: 1px solid rgba(169, 255, 247, .34) !important;
+  box-shadow: 0 18px 50px rgba(0, 20, 28, .42), inset 0 1px 0 rgba(235, 255, 253, .42), inset 0 -1px 0 rgba(26, 211, 197, .22) !important;
+}
+body:not(.dark-mode) #notif-center,
+body:not(.dark-mode).benos-lg #notif-center {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .76), rgba(205, 239, 237, .78)) !important;
+  border: 1px solid rgba(255, 255, 255, .82) !important;
+  box-shadow: 0 18px 46px rgba(14, 88, 91, .2), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(10, 157, 150, .18) !important;
+}
+body.benos-lg #notif-center::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(120, 255, 246, .2), transparent 42%),
+    linear-gradient(112deg, rgba(255,255,255,.2) 0%, transparent 22%, transparent 72%, rgba(74,230,228,.1) 100%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body #notif-center { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
+/* Keep the large, persistent surfaces inexpensive to composite. */
+body.dark-mode.benos-lg #menubar,
+body.dark-mode.benos-lg #dock,
+body.dark-mode.benos-lg .window,
+body:not(.dark-mode).benos-lg #menubar,
+body:not(.dark-mode).benos-lg #dock,
+body:not(.dark-mode).benos-lg .window {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Use a modest blur on compact overlays; the notification panel gets only a
+   little extra softness because it can cover a larger area. */
+body.dark-mode.benos-lg .dialog,
+body.dark-mode.benos-lg .ctx-menu,
+body.dark-mode.benos-lg .toast,
+body.dark-mode.benos-lg #spot-box,
+body:not(.dark-mode).benos-lg .dialog,
+body:not(.dark-mode).benos-lg .ctx-menu,
+body:not(.dark-mode).benos-lg .toast,
+body:not(.dark-mode).benos-lg #spot-box {
+  -webkit-backdrop-filter: blur(7px) saturate(135%) !important;
+  backdrop-filter: blur(7px) saturate(135%) !important;
+}
+body.dark-mode.benos-lg #notif-center,
+body:not(.dark-mode).benos-lg #notif-center {
+  -webkit-backdrop-filter: blur(9px) saturate(138%) !important;
+  backdrop-filter: blur(9px) saturate(138%) !important;
+}
+body.dark-mode.benos-lg #notif-center::before,
+body:not(.dark-mode).benos-lg #notif-center::before { opacity: .72; }

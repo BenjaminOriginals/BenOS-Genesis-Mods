@@ -8,7 +8,7 @@ body.dark-mode{color-scheme:dark !important;accent-color:#19d3c5 !important;back
 body.dark-mode #desktop::before{content:'';position:absolute;inset:0;background:linear-gradient(170deg,rgba(0,110,120,.30),rgba(0,40,90,.38)) !important;pointer-events:none;}
 body.dark-mode #menubar{background:rgba(8,36,44,0.65) !important;color:#e6fbfa !important;border-bottom:1px solid rgba(150,255,245,.2) !important;}
 body.dark-mode #menubar *:not(#mb-batt):not(#mb-batt *){color:inherit;}
-body.dark-mode .window{background:rgba(7,26,32,.72) !important;box-shadow:0 0 0 1px rgba(150,255,245,.22),0 30px 90px rgba(0,30,40,.6),inset 0 1px 0 rgba(255,255,255,.14) !important;}
+body.dark-mode .window{background:rgba(7,26,32,.72) !important;box-shadow:0 0 0 1px rgba(150,255,245,.22),0 14px 32px rgba(0,30,40,.45),inset 0 1px 0 rgba(255,255,255,.14) !important;}
 body.dark-mode .titlebar{background:rgba(14,52,62,0.71) !important;border-bottom:1px solid rgba(150,255,245,.14) !important;box-shadow:none !important;}
 body.dark-mode .titlebar .title{color:#e6fbfa !important;font-family:"Outfit",system-ui,sans-serif !important;letter-spacing:.10em;}
 body.dark-mode .window.blur .titlebar{background:rgba(10,40,48,.5) !important;}
@@ -18,7 +18,7 @@ body.dark-mode #dock{border-radius:30px !important;box-shadow:0 14px 44px rgba(0
 body.dark-mode .dock-item .run{background:#19d3c5 !important;}
 body.dark-mode .ctx-menu{background:rgba(8,32,39,.88) !important;color:var(--ui-fg) !important;box-shadow:0 24px 70px rgba(0,30,40,.6),0 0 0 1px rgba(150,255,245,.22) !important;border-radius:16px !important;}
 body.dark-mode .ctx-item{color:var(--ui-fg) !important;} body.dark-mode .ctx-item:hover{background:#19d3c5 !important;color:#032a28 !important;}
-body.dark-mode .toast,body.dark-mode #notif-center{background:rgba(8,32,39,.88) !important;color:var(--ui-fg) !important;border-radius:16px !important;}
+body.dark-mode .toast{background:rgba(8,32,39,.88) !important;color:var(--ui-fg) !important;border-radius:16px !important;}
 body.dark-mode .toast .tt{color:var(--ui-fg) !important;} body.dark-mode .toast .tb{color:var(--ui-fg2) !important;}
 body.dark-mode .dialog{background:rgba(8,32,39,.92) !important;color:var(--ui-fg) !important;box-shadow:0 24px 70px rgba(0,30,40,.6),0 0 0 1px rgba(150,255,245,.22) !important;border-radius:24px !important;}
 body.dark-mode .dialog p{color:var(--ui-fg2) !important;} body.dark-mode .dialog h3{font-family:"Outfit",system-ui,sans-serif !important;color:var(--ui-fg) !important;}
@@ -35,7 +35,6 @@ body.dark-mode .sa-fchip{background:color-mix(in srgb,#19d3c5 16%,transparent) !
 body.dark-mode .ai-hostic.on,body.dark-mode .ai-hostb.on{color:#5df0e3 !important;} body.dark-mode .ai-pupbtn.on.live{background:#19d3c5 !important;color:#032a28 !important;}
 body.dark-mode .bcal{--bc-bg:var(--ui-bg) !important;--bc-fg:var(--ui-fg) !important;--bc-fg2:var(--ui-fg2) !important;--bc-fg3:var(--ui-fg3) !important;--bc-card:var(--ui-card) !important;--bc-cell:var(--ui-hover) !important;--bc-line:var(--ui-line) !important;--bc-acc:#19d3c5 !important;--bc-acc-g:linear-gradient(135deg,#19d3c5,#3b9dff) !important;--bc-soft:color-mix(in srgb,#19d3c5 16%,transparent) !important;--bc-soft2:color-mix(in srgb,#19d3c5 26%,transparent) !important;--bc-soft3:var(--ui-card2) !important;--bc-ai:#5df0e3 !important;}
 body.dark-mode .ai-root{--ai-grad:linear-gradient(135deg,#19d3c5,#3b9dff) !important;--ai-ink:#032a28 !important;--ai-acc:#5df0e3 !important;--ai-tint:color-mix(in srgb,#19d3c5 13%,transparent) !important;}
-body.dark-mode .ico{filter:saturate(1.1) brightness(1.06) hue-rotate(-8deg) drop-shadow(0 4px 10px rgba(25,211,197,.35)) !important;}
 
 /* ---- Light look ---- */
 body:not(.dark-mode){--accent:#0a9d96 !important;--ui-fg:#0b2f33 !important;--ui-fg2:#2f6266 !important;--ui-fg3:#45686a !important;--ui-fg4:#7b9594 !important;--ui-link:#077a74 !important;--ui-bg:rgba(236,251,250,.82) !important;--ui-bg2:rgba(222,245,244,.82) !important;--ui-bar:linear-gradient(180deg,rgba(244,253,252,.9),rgba(228,247,246,.9)) !important;--ui-card:rgba(255,255,255,.78) !important;--ui-card2:rgba(224,246,245,.85) !important;--ui-ctl:rgba(255,255,255,.9) !important;--ui-ctl-h:rgba(232,250,249,.95) !important;--ui-ctl-a:rgba(206,240,238,1) !important;--ui-field:rgba(255,255,255,.9) !important;--ui-hover:rgba(10,157,150,.08) !important;--ui-active:rgba(10,157,150,.15) !important;--ui-line:rgba(10,120,115,.16) !important;--ui-line2:rgba(10,120,115,.28) !important;--ui-sel:color-mix(in srgb,#0a9d96 26%,transparent) !important;--ui-tint:color-mix(in srgb,#0a9d96 14%,transparent) !important;--ui-pop:rgba(244,253,252,.92) !important;--ui-bar-line:rgba(10,120,115,.2) !important;--ui-seg:rgba(10,120,115,.10) !important;--ui-head:rgba(236,251,250,.94) !important;--ui-line-faint:rgba(10,120,115,.06) !important;--dock-bg:rgba(235,252,251,.4) !important;--win-radius:24px !important;}
@@ -44,7 +43,7 @@ body:not(.dark-mode){color-scheme:light !important;accent-color:#0a9d96 !importa
 body:not(.dark-mode) #desktop::before{content:'';position:absolute;inset:0;background:linear-gradient(170deg,rgba(120,240,230,.22),rgba(120,200,255,.25)) !important;pointer-events:none;}
 body:not(.dark-mode) #menubar{background:rgba(240,253,252,0.58) !important;color:#0b2f33 !important;border-bottom:1px solid rgba(10,120,115,.18) !important;}
 body:not(.dark-mode) #menubar *:not(#mb-batt):not(#mb-batt *){color:inherit;}
-body:not(.dark-mode) .window{background:rgba(236,251,250,.78) !important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 80px rgba(0,90,100,.25),inset 0 1px 0 rgba(255,255,255,.9) !important;}
+body:not(.dark-mode) .window{background:rgba(236,251,250,.78) !important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 14px 32px rgba(0,90,100,.22),inset 0 1px 0 rgba(255,255,255,.9) !important;}
 body:not(.dark-mode) .titlebar{background:rgba(255,255,255,0.59) !important;border-bottom:1px solid rgba(10,120,115,.12) !important;box-shadow:none !important;}
 body:not(.dark-mode) .titlebar .title{color:#0b2f33 !important;font-family:"Outfit",system-ui,sans-serif !important;letter-spacing:.10em;}
 body:not(.dark-mode) .window.blur .titlebar{background:rgba(255,255,255,.4) !important;}
@@ -54,7 +53,7 @@ body:not(.dark-mode) #dock{border-radius:30px !important;box-shadow:0 14px 40px 
 body:not(.dark-mode) .dock-item .run{background:#0a9d96 !important;}
 body:not(.dark-mode) .ctx-menu{background:rgba(244,253,252,.92) !important;color:var(--ui-fg) !important;box-shadow:0 24px 60px rgba(0,90,100,.28),0 0 0 1px rgba(255,255,255,.7) !important;border-radius:16px !important;}
 body:not(.dark-mode) .ctx-item{color:var(--ui-fg) !important;} body:not(.dark-mode) .ctx-item:hover{background:#0a9d96 !important;color:#000000 !important;}
-body:not(.dark-mode) .toast,body:not(.dark-mode) #notif-center{background:rgba(244,253,252,.92) !important;color:var(--ui-fg) !important;border-radius:16px !important;}
+body:not(.dark-mode) .toast{background:rgba(244,253,252,.92) !important;color:var(--ui-fg) !important;border-radius:16px !important;}
 body:not(.dark-mode) .toast .tt{color:var(--ui-fg) !important;} body:not(.dark-mode) .toast .tb{color:var(--ui-fg2) !important;}
 body:not(.dark-mode) .dialog{background:rgba(244,253,252,.94) !important;color:var(--ui-fg) !important;box-shadow:0 24px 60px rgba(0,90,100,.28),0 0 0 1px rgba(255,255,255,.7) !important;border-radius:24px !important;}
 body:not(.dark-mode) .dialog p{color:var(--ui-fg2) !important;} body:not(.dark-mode) .dialog h3{font-family:"Outfit",system-ui,sans-serif !important;color:var(--ui-fg) !important;}
@@ -71,125 +70,79 @@ body:not(.dark-mode) .sa-fchip{background:color-mix(in srgb,#0a9d96 16%,transpar
 body:not(.dark-mode) .ai-hostic.on,body:not(.dark-mode) .ai-hostb.on{color:#077a74 !important;} body:not(.dark-mode) .ai-pupbtn.on.live{background:#0a9d96 !important;color:#000000 !important;}
 body:not(.dark-mode) .bcal{--bc-bg:var(--ui-bg) !important;--bc-fg:var(--ui-fg) !important;--bc-fg2:var(--ui-fg2) !important;--bc-fg3:var(--ui-fg3) !important;--bc-card:var(--ui-card) !important;--bc-cell:var(--ui-hover) !important;--bc-line:var(--ui-line) !important;--bc-acc:#0a9d96 !important;--bc-acc-g:linear-gradient(135deg,#0a9d96,#2f86e6) !important;--bc-soft:color-mix(in srgb,#0a9d96 16%,transparent) !important;--bc-soft2:color-mix(in srgb,#0a9d96 26%,transparent) !important;--bc-soft3:var(--ui-card2) !important;--bc-ai:#077a74 !important;}
 body:not(.dark-mode) .ai-root{--ai-grad:linear-gradient(135deg,#0a9d96,#2f86e6) !important;--ai-ink:#000000 !important;--ai-acc:#077a74 !important;--ai-tint:color-mix(in srgb,#0a9d96 13%,transparent) !important;}
-body:not(.dark-mode) .ico{filter:saturate(1.1) brightness(1.06) hue-rotate(-8deg) drop-shadow(0 4px 10px rgba(25,211,197,.35)) !important;}
 
 /* ---- Both ---- */
 :root{--accent:#19d3c5 !important;--font-title:"Outfit",system-ui,sans-serif !important;--font-subtitle:"Outfit",system-ui,sans-serif !important;}
 
-/* ---- Liquid glass: the rim bends and colour-fringes what is behind it (Chromium); other browsers keep the blur ---- */
-@supports (container-type: scroll-state){
-body.dark-mode.benos-lg #menubar,body.dark-mode.benos-lg .dialog,body.dark-mode.benos-lg .ctx-menu,body.dark-mode.benos-lg .toast,body.dark-mode.benos-lg #spot-box,body.dark-mode.benos-lg #spot-apps{backdrop-filter:url(#benos-lg-s) blur(2px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-s) blur(2px) saturate(170%) !important;}
-body.dark-mode.benos-lg #dock{backdrop-filter:url(#benos-lg-s) blur(0.3px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-s) blur(0.3px) saturate(170%) !important;}
-body.dark-mode.benos-lg .window{backdrop-filter:url(#benos-lg-b) blur(3.5px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-b) blur(3.5px) saturate(170%) !important;}
-}
-body.dark-mode.benos-lg{--dock-bg:rgba(10,50,60,.07) !important;}
-body.dark-mode.benos-lg .window{box-shadow:0 0 0 1px rgba(150,255,245,.22),0 30px 90px rgba(0,30,40,.6),inset 0 1px 0 rgba(255,255,255,.14),inset 0 1.5px 0 rgba(255,255,255,0.35),inset 0 0 0 1px rgba(255,255,255,0.125),inset 0 -12px 26px -14px rgba(255,255,255,0.14) !important;}
-body.dark-mode.benos-lg #dock{box-shadow:0 14px 44px rgba(0,40,50,.55),inset 0 0 0 1px rgba(150,255,245,.28),inset 0 1.5px 0 rgba(255,255,255,0.35),inset 0 0 0 1px rgba(255,255,255,0.125),inset 0 -12px 26px -14px rgba(255,255,255,0.14) !important;}
-body.dark-mode.benos-lg .dialog,body.dark-mode.benos-lg .ctx-menu,body.dark-mode.benos-lg .toast,body.dark-mode.benos-lg #spot-box{box-shadow:0 24px 70px rgba(0,30,40,.6),0 0 0 1px rgba(150,255,245,.22),inset 0 1.5px 0 rgba(255,255,255,0.35),inset 0 0 0 1px rgba(255,255,255,0.125),inset 0 -12px 26px -14px rgba(255,255,255,0.14) !important;}
-
-/* ---- Liquid glass: the rim bends and colour-fringes what is behind it (Chromium); other browsers keep the blur ---- */
-@supports (container-type: scroll-state){
-body:not(.dark-mode).benos-lg #menubar,body:not(.dark-mode).benos-lg .dialog,body:not(.dark-mode).benos-lg .ctx-menu,body:not(.dark-mode).benos-lg .toast,body:not(.dark-mode).benos-lg #spot-box,body:not(.dark-mode).benos-lg #spot-apps{backdrop-filter:url(#benos-lg-s) blur(2px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-s) blur(2px) saturate(170%) !important;}
-body:not(.dark-mode).benos-lg #dock{backdrop-filter:url(#benos-lg-s) blur(0.3px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-s) blur(0.3px) saturate(170%) !important;}
-body:not(.dark-mode).benos-lg .window{backdrop-filter:url(#benos-lg-b) blur(3.5px) saturate(170%) !important;-webkit-backdrop-filter:url(#benos-lg-b) blur(3.5px) saturate(170%) !important;}
-}
-body:not(.dark-mode).benos-lg{--dock-bg:rgba(235,252,251,.07) !important;}
-body:not(.dark-mode).benos-lg .window{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 80px rgba(0,90,100,.25),inset 0 1px 0 rgba(255,255,255,.9),inset 0 1.5px 0 rgba(255,255,255,0.6649999999999999),inset 0 0 0 1px rgba(255,255,255,0.2375),inset 0 -12px 26px -14px rgba(255,255,255,0.266) !important;}
-body:not(.dark-mode).benos-lg #dock{box-shadow:0 14px 40px rgba(0,90,100,.25),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 0 rgba(255,255,255,0.6649999999999999),inset 0 0 0 1px rgba(255,255,255,0.2375),inset 0 -12px 26px -14px rgba(255,255,255,0.266) !important;}
-body:not(.dark-mode).benos-lg .dialog,body:not(.dark-mode).benos-lg .ctx-menu,body:not(.dark-mode).benos-lg .toast,body:not(.dark-mode).benos-lg #spot-box{box-shadow:0 24px 60px rgba(0,90,100,.28),0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 0 rgba(255,255,255,0.6649999999999999),inset 0 0 0 1px rgba(255,255,255,0.2375),inset 0 -12px 26px -14px rgba(255,255,255,0.266) !important;}
-
-/* ---- Fast glass surfaces ----
-   Keep backdrop work on compact overlays. The old SVG filter references had
-   no matching filter definitions and were being applied to full-size windows. */
-body.dark-mode.benos-lg #menubar,
-body.dark-mode.benos-lg #dock,
-body.dark-mode.benos-lg .dialog,
-body.dark-mode.benos-lg .ctx-menu,
-body.dark-mode.benos-lg .toast,
-body.dark-mode.benos-lg #notif-center,
-body.dark-mode.benos-lg #spot-box,
-body.dark-mode.benos-lg #spot-apps,
-body:not(.dark-mode).benos-lg #menubar,
-body:not(.dark-mode).benos-lg #dock,
-body:not(.dark-mode).benos-lg .dialog,
-body:not(.dark-mode).benos-lg .ctx-menu,
-body:not(.dark-mode).benos-lg .toast,
-body:not(.dark-mode).benos-lg #notif-center,
-body:not(.dark-mode).benos-lg #spot-box,
-body:not(.dark-mode).benos-lg #spot-apps {
-  -webkit-backdrop-filter: blur(12px) saturate(145%) contrast(1.04) !important;
-  backdrop-filter: blur(12px) saturate(145%) contrast(1.04) !important;
-}
-
-/* Large moving windows are the main source of needless GPU work. */
-body.benos-lg .window {
+/* Static glass for moving windows, persistent chrome and stacked overlays. */
+body :is(.window, #menubar, #dock, .toast, #spot-apps) {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
-/* Notification center: translucent depth, a bright curved rim and subtle
-   spectral color at the edge create a refraction-like glass read. */
-body.dark-mode #notif-center,
-body.dark-mode.benos-lg #notif-center {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(145deg, rgba(20, 72, 82, .76), rgba(5, 27, 34, .82)) !important;
-  border: 1px solid rgba(169, 255, 247, .34) !important;
-  box-shadow: 0 18px 50px rgba(0, 20, 28, .42), inset 0 1px 0 rgba(235, 255, 253, .42), inset 0 -1px 0 rgba(26, 211, 197, .22) !important;
-}
-body:not(.dark-mode) #notif-center,
-body:not(.dark-mode).benos-lg #notif-center {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(145deg, rgba(255, 255, 255, .76), rgba(205, 239, 237, .78)) !important;
-  border: 1px solid rgba(255, 255, 255, .82) !important;
-  box-shadow: 0 18px 46px rgba(14, 88, 91, .2), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(10, 157, 150, .18) !important;
-}
-body.benos-lg #notif-center::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
+body #notif-center {
+  --ocean-panel-tint: rgba(224, 248, 245, .68);
+  --ocean-panel-surface: #e1f4f2;
+  --ocean-panel-rim: rgba(255, 255, 255, .68);
+  --ocean-panel-glint: rgba(255, 255, 255, .25);
+  --ocean-panel-shadow: rgba(13, 61, 66, .22);
+  --ocean-clear-tint: rgba(255, 255, 255, .44);
   background:
-    radial-gradient(ellipse at 0% 0%, rgba(120, 255, 246, .2), transparent 42%),
-    linear-gradient(112deg, rgba(255,255,255,.2) 0%, transparent 22%, transparent 72%, rgba(74,230,228,.1) 100%);
+    radial-gradient(ellipse at 18% 0%, var(--ocean-panel-glint), transparent 60%) top / 100% 5rem no-repeat,
+    var(--ocean-panel-tint) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ocean-panel-rim) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 12px 30px var(--ocean-panel-shadow), inset 0 1px var(--ocean-panel-rim) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body.dark-mode #notif-center {
+  --ocean-panel-tint: rgba(4, 29, 36, .70);
+  --ocean-panel-surface: #0b252d;
+  --ocean-panel-rim: rgba(180, 244, 240, .22);
+  --ocean-panel-glint: rgba(146, 232, 225, .14);
+  --ocean-panel-shadow: rgba(0, 14, 21, .46);
+  --ocean-clear-tint: rgba(179, 244, 238, .12);
+}
+
+body #notif-center .nc-clear {
+  background: var(--ocean-clear-tint);
+  color: var(--ui-fg);
+}
+
+@media not (prefers-reduced-transparency: reduce) {
+  /* The closed panel is filter-free. Plain blur is the browser fallback. */
+  body:not(.phone, .no-glass, .batt-saver) #notif-center.open {
+    -webkit-backdrop-filter: blur(4px) saturate(115%) !important;
+    backdrop-filter: blur(4px) saturate(115%) !important;
+  }
+
+  /* BenOS installs this gentler SVG displacement filter with the mod.
+     Keep it off full windows, persistent chrome and stacked toasts. */
+  @supports (container-type: scroll-state) and (backdrop-filter: url(#benos-lg-b)) {
+    body.benos-lg:not(.phone, .no-glass, .batt-saver) #notif-center.open,
+    body.benos-lg:not(.phone, .no-glass, .batt-saver) :is(.ctx-menu, .dialog, #spot-box) {
+      backdrop-filter: url(#benos-lg-b) blur(1.5px) saturate(115%) !important;
+    }
+
+    body.dark-mode.benos-lg:not(.phone, .no-glass, .batt-saver) :is(.ctx-menu, .dialog, #spot-box) {
+      background: linear-gradient(155deg, rgba(36, 80, 88, .68), rgba(6, 30, 38, .76) 52%) !important;
+    }
+
+    body:not(.dark-mode, .phone, .no-glass, .batt-saver).benos-lg :is(.ctx-menu, .dialog, #spot-box) {
+      background: linear-gradient(155deg, rgba(255, 255, 255, .78), rgba(221, 246, 243, .72) 52%) !important;
+    }
+  }
+}
+
+body:is(.no-glass, .batt-saver) #notif-center {
+  background: var(--ocean-panel-surface) !important;
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  body #notif-center { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body #notif-center {
+    background: var(--ocean-panel-surface) !important;
+  }
 }
-
-/* Keep the large, persistent surfaces inexpensive to composite. */
-body.dark-mode.benos-lg #menubar,
-body.dark-mode.benos-lg #dock,
-body.dark-mode.benos-lg .window,
-body:not(.dark-mode).benos-lg #menubar,
-body:not(.dark-mode).benos-lg #dock,
-body:not(.dark-mode).benos-lg .window {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-/* Use a modest blur on compact overlays; the notification panel gets only a
-   little extra softness because it can cover a larger area. */
-body.dark-mode.benos-lg .dialog,
-body.dark-mode.benos-lg .ctx-menu,
-body.dark-mode.benos-lg .toast,
-body.dark-mode.benos-lg #spot-box,
-body:not(.dark-mode).benos-lg .dialog,
-body:not(.dark-mode).benos-lg .ctx-menu,
-body:not(.dark-mode).benos-lg .toast,
-body:not(.dark-mode).benos-lg #spot-box {
-  -webkit-backdrop-filter: blur(7px) saturate(135%) !important;
-  backdrop-filter: blur(7px) saturate(135%) !important;
-}
-body.dark-mode.benos-lg #notif-center,
-body:not(.dark-mode).benos-lg #notif-center {
-  -webkit-backdrop-filter: blur(9px) saturate(138%) !important;
-  backdrop-filter: blur(9px) saturate(138%) !important;
-}
-body.dark-mode.benos-lg #notif-center::before,
-body:not(.dark-mode).benos-lg #notif-center::before { opacity: .72; }

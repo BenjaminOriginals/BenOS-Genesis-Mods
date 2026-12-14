@@ -80,7 +80,7 @@ body :is(.window, #menubar, #dock, .toast, #spot-apps) {
   backdrop-filter: none !important;
 }
 
-body #notif-center {
+body :is(#notif-center, #wifi-panel, #control-center) {
   --ocean-panel-tint: rgba(224, 248, 245, .68);
   --ocean-panel-surface: #e1f4f2;
   --ocean-panel-rim: rgba(255, 255, 255, .68);
@@ -98,7 +98,7 @@ body #notif-center {
   backdrop-filter: none !important;
 }
 
-body.dark-mode #notif-center {
+body.dark-mode :is(#notif-center, #wifi-panel, #control-center) {
   --ocean-panel-tint: rgba(4, 29, 36, .70);
   --ocean-panel-surface: #0b252d;
   --ocean-panel-rim: rgba(180, 244, 240, .22);
@@ -113,18 +113,24 @@ body #notif-center .nc-clear {
 }
 
 @media not (prefers-reduced-transparency: reduce) {
-  /* The closed panel is filter-free. Plain blur is the browser fallback. */
-  body:not(.phone, .no-glass, .batt-saver) #notif-center.open {
+  /* BenOS hides Wi-Fi and Control Center with display:none. Notifications
+     can stay in the layout when closed, so require its open class. */
+  body:not(.phone, .no-glass, .batt-saver) :is(#notif-center.open, #wifi-panel, #control-center) {
     -webkit-backdrop-filter: blur(4px) saturate(115%) !important;
     backdrop-filter: blur(4px) saturate(115%) !important;
   }
 
-  /* BenOS installs this gentler SVG displacement filter with the mod.
-     Keep it off full windows, persistent chrome and stacked toasts. */
+  /* BenOS installs this gentler SVG displacement filter with the mod. */
   @supports (container-type: scroll-state) and (backdrop-filter: url(#benos-lg-b)) {
-    body.benos-lg:not(.phone, .no-glass, .batt-saver) #notif-center.open,
+    body.benos-lg:not(.phone, .no-glass, .batt-saver) :is(#notif-center.open, #wifi-panel, #control-center),
     body.benos-lg:not(.phone, .no-glass, .batt-saver) :is(.ctx-menu, .dialog, #spot-box) {
       backdrop-filter: url(#benos-lg-b) blur(1.5px) saturate(115%) !important;
+    }
+
+    /* Refract the visible Dock without an extra blur or saturation pass. */
+    body.benos-lg:not(.phone, .no-glass, .batt-saver, .dock-autohide) #dock-wrap:not(.dock-hide) #dock,
+    body.benos-lg.dock-autohide:not(.phone, .no-glass, .batt-saver) #dock-wrap.dock-peek:not(.dock-hide) #dock {
+      backdrop-filter: url(#benos-lg-b) !important;
     }
 
     body.dark-mode.benos-lg:not(.phone, .no-glass, .batt-saver) :is(.ctx-menu, .dialog, #spot-box) {
@@ -137,12 +143,12 @@ body #notif-center .nc-clear {
   }
 }
 
-body:is(.no-glass, .batt-saver) #notif-center {
+body:is(.no-glass, .batt-saver) :is(#notif-center, #wifi-panel, #control-center) {
   background: var(--ocean-panel-surface) !important;
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  body #notif-center {
+  body :is(#notif-center, #wifi-panel, #control-center) {
     background: var(--ocean-panel-surface) !important;
   }
 }

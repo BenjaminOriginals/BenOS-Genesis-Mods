@@ -127,18 +127,32 @@ body #notif-center .nc-clear {
       backdrop-filter: url(#benos-lg-b) blur(1.5px) saturate(115%) !important;
     }
 
-    /* Refract the visible Dock without an extra blur or saturation pass. */
-    body.benos-lg:not(.phone, .no-glass, .batt-saver, .dock-autohide) #dock-wrap:not(.dock-hide) #dock,
-    body.benos-lg.dock-autohide:not(.phone, .no-glass, .batt-saver) #dock-wrap.dock-peek:not(.dock-hide) #dock {
-      backdrop-filter: url(#benos-lg-b) !important;
-    }
-
     body.dark-mode.benos-lg:not(.phone, .no-glass, .batt-saver) :is(.ctx-menu, .dialog, #spot-box) {
       background: linear-gradient(155deg, rgba(36, 80, 88, .68), rgba(6, 30, 38, .76) 52%) !important;
     }
 
     body:not(.dark-mode, .phone, .no-glass, .batt-saver).benos-lg :is(.ctx-menu, .dialog, #spot-box) {
       background: linear-gradient(155deg, rgba(255, 255, 255, .78), rgba(221, 246, 243, .72) 52%) !important;
+    }
+  }
+}
+
+/* The short Dock needs the stronger rim to visibly bend the backdrop.
+   Keep this outside a negated media query so an unsupported preference
+   cannot disable the lens. The Dock uses no additional filter passes. */
+@supports (container-type: scroll-state) and (backdrop-filter: url(#benos-lg-s)) {
+  body.benos-lg:not(.phone, .no-glass, .batt-saver, .dock-autohide) #dock-wrap:not(.dock-hide) #dock,
+  body.benos-lg.dock-autohide:not(.phone, .no-glass, .batt-saver) #dock-wrap.dock-peek:not(.dock-hide) #dock {
+    backdrop-filter: url(#benos-lg-s) !important;
+    background: linear-gradient(180deg, rgba(232, 255, 251, .19), rgba(115, 218, 219, .07)) !important;
+
+    &:is(.dark-mode #dock) {
+      background: linear-gradient(180deg, rgba(29, 90, 98, .24), rgba(5, 32, 42, .14)) !important;
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      backdrop-filter: none !important;
+      background: var(--ui-bg) !important;
     }
   }
 }

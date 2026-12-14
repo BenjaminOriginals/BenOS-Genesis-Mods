@@ -137,14 +137,13 @@ body #notif-center .nc-clear {
   }
 }
 
-/* The short Dock needs the stronger rim to visibly bend the backdrop.
-   Keep this outside a negated media query so an unsupported preference
-   cannot disable the lens. The Dock uses no additional filter passes. */
-@supports (container-type: scroll-state) and (backdrop-filter: url(#benos-lg-s)) {
+/* Let the narrow rim bend the backdrop gently while keeping the center clear.
+   This rule works even when the browser lacks a transparency preference. */
+@supports (container-type: scroll-state) and (backdrop-filter: url(#benos-lg-b)) {
   body.benos-lg:not(.phone, .no-glass, .batt-saver, .dock-autohide) #dock-wrap:not(.dock-hide) #dock,
   body.benos-lg.dock-autohide:not(.phone, .no-glass, .batt-saver) #dock-wrap.dock-peek:not(.dock-hide) #dock {
-    backdrop-filter: url(#benos-lg-s) !important;
-    background: linear-gradient(180deg, rgba(232, 255, 251, .19), rgba(115, 218, 219, .07)) !important;
+    backdrop-filter: url(#benos-lg-b) !important;
+    background: linear-gradient(180deg, rgba(232, 255, 251, .15), rgba(115, 218, 219, .07)) !important;
 
     &:is(.dark-mode #dock) {
       background: linear-gradient(180deg, rgba(29, 90, 98, .24), rgba(5, 32, 42, .14)) !important;

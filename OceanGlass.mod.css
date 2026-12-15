@@ -112,39 +112,19 @@ body #notif-center .nc-clear {
   color: var(--ui-fg);
 }
 
-@media not (prefers-reduced-transparency: reduce) {
-  /* BenOS hides Wi-Fi and Control Center with display:none. Notifications
-     can stay in the layout when closed, so require its open class. */
-  body:not(.phone, .no-glass, .batt-saver) :is(#notif-center.open, #wifi-panel, #control-center) {
-    -webkit-backdrop-filter: blur(4px) saturate(115%) !important;
-    backdrop-filter: blur(4px) saturate(115%) !important;
-  }
-
-  /* BenOS installs this gentler SVG displacement filter with the mod. */
-  @supports (container-type: scroll-state) and (backdrop-filter: url(#benos-lg-b)) {
-    body.benos-lg:not(.phone, .no-glass, .batt-saver) :is(#notif-center.open, #wifi-panel, #control-center),
-    body.benos-lg:not(.phone, .no-glass, .batt-saver) :is(.ctx-menu, .dialog, #spot-box) {
-      backdrop-filter: url(#benos-lg-b) blur(1.5px) saturate(115%) !important;
-    }
-
-    body.dark-mode.benos-lg:not(.phone, .no-glass, .batt-saver) :is(.ctx-menu, .dialog, #spot-box) {
-      background: linear-gradient(155deg, rgba(36, 80, 88, .68), rgba(6, 30, 38, .76) 52%) !important;
-    }
-
-    body:not(.dark-mode, .phone, .no-glass, .batt-saver).benos-lg :is(.ctx-menu, .dialog, #spot-box) {
-      background: linear-gradient(155deg, rgba(255, 255, 255, .78), rgba(221, 246, 243, .72) 52%) !important;
-    }
-  }
+/* Wi-Fi and Control Center use display:none when closed. Notifications
+   stay in the layout, so only its open state gets a filter. */
+body:not(.phone, .no-glass, .batt-saver) :is(#notif-center.open, #wifi-panel, #control-center) {
+  -webkit-backdrop-filter: var(--ocean-panel-filter) !important;
+  backdrop-filter: var(--ocean-panel-filter) !important;
 }
 
-/* The baked Dock map reverses horizontal displacement across the center.
-   Red controls X, green controls Y, and 128 is neutral. The neutral center
-   and outer corners keep the bend subtle. One displacement pass, no blur. */
+/* BenOS supplies the refraction filter. A soft blur gives the glass depth. */
 @supports (container-type: scroll-state) and (backdrop-filter: url(#benos-lg-b)) {
   body.benos-lg:not(.phone, .no-glass, .batt-saver, .dock-autohide) #dock-wrap:not(.dock-hide) #dock,
   body.benos-lg.dock-autohide:not(.phone, .no-glass, .batt-saver) #dock-wrap.dock-peek:not(.dock-hide) #dock {
-    backdrop-filter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22dock%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20primitiveUnits%3D%22objectBoundingBox%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeImage%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20preserveAspectRatio%3D%22none%22%20href%3D%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAEEAAAARCAIAAAANG1blAAAFlklEQVR42t2U7U7cVheF5%2B6aKk0UaCkgIMDQM2RgevgIBgw4flwDBkz4OB0gzCkDBBBQWoiSRk3v7nXWyK%2BSS2jR%2BuO113rYW5angmfdk3v2PYce7znzXHpuPH94HjzvPR89f3s%2Bef4p9UnOR00flLxR60yEQ9FykQv%2BkifwTHkmPMYz4hn09Hl%2B8HR5nnoee771PPJ8U%2BqRnMeadinZp9aICBOiBSIX%2FAqONceWY9fRdBw7ThznjivHjePOce9453jv%2BOD4q9QHOe80vVPySq0TEZqibYlc8Jcd844ZR8Mx7hhzDDsGHH2OHke345njqeOJ47tST%2BQ807RHyQG1xkRoiDYvcsGvkLOWs5mzk%2BNyDnNaOe2c85zLnOuc25y7nD9z7nMeSt3LudP0WslztVoiONE2RS74yzkLObM5Nmcip5ZTzRnOGczpz%2BnN6cn5Pqc7p6tUt5weTfuVHFarJoIVbUHkgl8hYzVjI2M7Yy%2BjmXGU4TPaGWcZFxlXGdcZNxm3Gb%2BXupVzremFkm21jkTYE21D5IK%2FkrGYMZcxndHIqGeYjGrGSMZQxkBGf0ZfRm%2FGj6V65fRrOqRkVa26CNOiLYpc8CukrKZkKXnKTsp%2BykHKm5RWyknKacp5ytuUi5TLlKtSl3LeanqqZEutAxF2RMtELvgrKWFKkDKbMpUymfIipZYyljKaMpzyPGUoZTBloNSgnOeajipZU2tShFnRQpELfoWENGE9YTNhO2E3wSU0E44SjhN8wm8J7YRT6axU57GtqVfySC0nwrZo6yIX%2FChhKWEhYS5hJsEmNBLqCeMJJuGnhGrCqDRSqvNY1dQoWVfLijAn2pLIBb%2FC50tYgw3YgtewC%2FvwKxzAEbyBY2h9%2FgH4Si35b5Q5UH5f3dfibIhZkIu%2FCJZhEebhJczAFPwMk1CHFzAONTBfqyb%2FhTKTyk%2Bp%2B1KcRTEj8T%2Ff8Auswnp5xjbswJ52clquqS0Pv9aB%2FF%2BV2Vd%2BR93OAeti%2FqL%2F8QpWYKk8Yw5mYVo7WS3X0JYTX2tS%2Fs%2FKTCk%2Fq27ngCUxX315Q%2BdVZOUZubZ5rbV2tV%2FnpC%2FVMXeVea18Xh6QlS%2Fh%2Fzd0XkVYnhFom5daa0b7dU76Uh1zRpmXygflAWH5El79p97Dv%2F97iElj1mM2Y7ZjdmNcTDPmKOY4xsf8FtOOOZXOSnUe25p6JY%2FUciJsi7YucsGPYpZiFmLmYmZibEwjph4zHmNifoqpxoxKI6U6j1VNjZJ1tawIc6ItiVzwK8UtqxFZRB6xE7EfcRDxJqIVcRJxGnEe8TbiIuIy4qrUpZy3mp4q2VLrQIQd0TKRC%2F5KRBgRRMxGTEVMRryIqEWMRYxGDEc8jxiKGIwYKDUo57mmo0rW1JoUYVa0UOSCXyk%2BkNWQjZDtkL2QZshRiA9ph5yFXIRchVyH3ITchvxe6lbOtaYXSrbVOhJhT7QNkQv%2BSshiyFzIdEgjpB5iQqohIyFDIQMh%2FSF9Ib0hP5bqldOv6ZCSVbXqIkyLtihywa8UX%2FtawGbAToALOAxoBbQDzgMuA64DbgPuAv4MuA94KHUv507TayXP1WqJ4ETbFLngLwcsBMwG2ICJgFpANWA4YDCgP6A3oCfg%2B4DugK5S3XJ6NO1XclitmghWtAWRC36l%2BOzXLFuWXUvTcmw5sZxbriw3ljvLveWd5b3lg%2BWvUh%2FkvNP0TskrtU5EaIq2JXLBX7bMW2YsDcu4ZcwybBmw9Fl6LN2WZ5anlieW70o9kfNM0x4lB9QaE6Eh2rzIBb9S%2FASsG3LDvuHQ4A1nhkvDjeEPw4PhveGj4W%2FDJ8M%2FpT7J%2Bajpg5I3ap2JcChaLnLBXzIEhinDhMEYRgyDhj7DD4Yuw1PDY8O3hkeGb0o9kvNY0y4l%2B9QaEWFCtEDkgv8%2Fsup524DD5rgAAAAASUVORK5CYII%3D%22%20result%3D%22bend%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22bend%22%20scale%3D%22.025%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3C%2Fsvg%3E#dock") !important;
-    background: linear-gradient(180deg, rgba(232, 255, 251, .15), rgba(115, 218, 219, .07)) !important;
+    backdrop-filter: url(#benos-lg-b) blur(.6px) !important;
+    background: linear-gradient(180deg, rgba(244, 255, 253, .22), rgba(133, 222, 219, .08)) !important;
 
     &:is(.dark-mode #dock) {
       background: linear-gradient(180deg, rgba(29, 90, 98, .24), rgba(5, 32, 42, .14)) !important;
@@ -161,12 +141,6 @@ body:is(.no-glass, .batt-saver) :is(#notif-center, #wifi-panel, #control-center)
   background: var(--ocean-panel-surface) !important;
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  body :is(#notif-center, #wifi-panel, #control-center) {
-    background: var(--ocean-panel-surface) !important;
-  }
-}
-
 /* Shared glass for the clock and battery panels, the BenBrowser bookmark
    editor, the App Store filters and the BenAI model and attachment menus. */
 body {
@@ -174,6 +148,7 @@ body {
   --ocean-pop-tint: rgba(227, 248, 245, .76);
   --ocean-pop-rim: rgba(255, 255, 255, .72);
   --ocean-pop-glint: rgba(255, 255, 255, .30);
+  --ocean-panel-filter: blur(4px) saturate(115%);
   --ocean-pop-filter: blur(4px);
 }
 
@@ -185,10 +160,13 @@ body.dark-mode {
 }
 
 @supports (container-type: scroll-state) and (backdrop-filter: url(#benos-lg-b)) {
-  body.benos-lg { --ocean-pop-filter: url(#benos-lg-b); }
+  body.benos-lg {
+    --ocean-panel-filter: url(#benos-lg-b) blur(1.5px) saturate(115%);
+    --ocean-pop-filter: url(#benos-lg-b);
+  }
 }
 
-body:not(.phone, .no-glass, .batt-saver) :is(#mb-date-panel, #batt-panel, .bb-pop, .sa-fpop, .ai-mpop, .ai-attmenu) {
+body:not(.phone, .no-glass, .batt-saver) :is(#mb-date-panel, #batt-panel, .ctx-menu, .dialog, #spot-box, .bb-pop, .sa-fpop, .ai-mpop, .ai-attmenu) {
   background: linear-gradient(155deg, var(--ocean-pop-glint), transparent 50%), var(--ocean-pop-tint) !important;
   border-color: var(--ocean-pop-rim) !important;
   box-shadow: 0 12px 28px rgba(0, 26, 32, .22), inset 0 1px var(--ocean-pop-rim) !important;
@@ -197,7 +175,13 @@ body:not(.phone, .no-glass, .batt-saver) :is(#mb-date-panel, #batt-panel, .bb-po
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  body:not(.phone, .no-glass, .batt-saver) :is(#mb-date-panel, #batt-panel, .bb-pop, .sa-fpop, .ai-mpop, .ai-attmenu) {
+  body, body.benos-lg { --ocean-panel-filter: none; }
+
+  body :is(#notif-center, #wifi-panel, #control-center) {
+    background: var(--ocean-panel-surface) !important;
+  }
+
+  body:not(.phone, .no-glass, .batt-saver) :is(#mb-date-panel, #batt-panel, .ctx-menu, .dialog, #spot-box, .bb-pop, .sa-fpop, .ai-mpop, .ai-attmenu) {
     background: var(--ocean-pop-solid) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
